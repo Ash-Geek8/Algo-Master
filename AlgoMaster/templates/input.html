@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Input</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+</head>
+<body>
+  <main>
+    <div class="big-wrapper light">
+      <img src="{{ url_for('static', filename='img/shape.png') }}" alt="" class="shape" />
+      <header>
+        <div class="container">
+          <div class="logo">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo" />
+            <h3>Brontide</h3>
+          </div>
+          <div class="hamburger-menu">
+            <div class="bar"></div>
+          </div>
+        </div>
+      </header>
+      <div class="showcase-area">
+        <div class="container">
+          <div class="left">
+            <div class="big-title">
+              <h1>Input Cipher Text</h1>
+            </div>
+            <form id="inputForm" action="{{ url_for('result') }}" method="GET" enctype="multipart/form-data">
+              <label for="cipher-text">Cipher Text:</label>
+              <textarea id="cipher-text" name="cipher-text" rows="4" cols="50"></textarea>
+              
+             <!-- <label for="file-upload">Or Upload a CSV/TXT File:</label>
+              <input type="file" id="file-upload" name="file-upload" accept=".csv, .txt" />-->
+              
+              <button type="submit" class="btn">Submit</button>
+            </form>
+            <a href="{{ url_for('index') }}" class="btn">Back to Home</a>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-area">
+        <div class="container">
+          <button class="toggle-btn">
+            <i class="fa fa-moon-o"></i>
+            <i class="fa fa-sun-o"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <!--<script>
+    document.getElementById('inputForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const inputText = document.getElementById('cipher-text').value;
+      
+      fetch('/save_input', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ input_text: inputText })
+      })
+      .then(response => response.json())
+      .then(data => {
+        const messageElement = document.getElementById('message');
+        if (data.status === 'success') {
+          messageElement.textContent = data.message;
+          messageElement.style.color = 'green';
+        } else {
+          messageElement.textContent = 'Failed to save input!';
+          messageElement.style.color = 'red';
+        }
+      })
+      .catch(error => {
+        const messageElement = document.getElementById('message');
+        messageElement.textContent = 'An error occurred!';
+        messageElement.style.color = 'red';
+      });
+    });
+  </script> -->
+</body>
+</html>
